@@ -171,7 +171,14 @@ nav .plus{width:60px;height:60px;border-radius:50%;background:var(--pink);color:
 .tiles>div:nth-child(6n+1),.tiles3>div:nth-child(3n+1){background:var(--t1)}.tiles>div:nth-child(6n+2),.tiles3>div:nth-child(3n+2){background:var(--t7)}.tiles>div:nth-child(6n+3),.tiles3>div:nth-child(3n+3){background:var(--t6)}
 .tiles>div:nth-child(6n+4){background:var(--t3)}.tiles>div:nth-child(6n+5){background:var(--t4)}.tiles>div:nth-child(6n+6){background:var(--t5)}
 .recap .tiles3>div{background:rgba(255,255,255,.5)!important}[data-theme=dark] .recap .tiles3>div{background:rgba(0,0,0,.22)!important}
-.hrow.pill{border:0;border-radius:20px;padding:9px 10px 9px 9px;margin-top:8px;color:var(--on)}
+.hrow.pill{border:0;border-radius:20px;padding:9px 10px 9px 9px;margin-top:8px;color:var(--on);background:var(--hcl)}
+.hrow.pill.dn{background:var(--hc)}
+[data-theme=dark] .hrow.pill:not(.dn){background:var(--hcd);color:var(--ink)}
+[data-theme=dark] .hrow.pill:not(.dn) .sub{color:rgba(255,255,255,.62)}
+[data-theme=dark] .hrow.pill:not(.dn) .hic{background:rgba(255,255,255,.08)!important}
+[data-theme=dark] .hrow.pill:not(.dn) .chk{background:transparent!important;box-shadow:inset 0 0 0 2.5px var(--hc);color:var(--hc)}
+[data-theme=dark] .hrow.pill:not(.dn) .chk .gh{opacity:.85}
+[data-theme=dark] .hrow.pill:not(.dn) .mini{background:rgba(255,255,255,.1);color:var(--ink)}
 .list>.hrow.pill:first-child{margin-top:0}
 .hrow.pill .sub{color:rgba(21,21,21,.62)}
 .hrow.pill .hic{background:rgba(255,255,255,.6)!important}
@@ -229,6 +236,7 @@ const pl=(n,f)=>{const a=Math.abs(n)%100,b=a%10;return a>10&&a<20?f[2]:b===1?f[0
 const pct=x=>Math.round(x*100)+'%';
 const fmtS=s=>s===null||s===undefined?'—':s>=9.995?'10':s<=0?'0':s.toFixed(1).replace('.',',');
 const sum=a=>a.reduce((x,y)=>x+y,0);
+function mixD(hex,a){const n=parseInt(hex.slice(1),16),f=c=>Math.round(c+(27-c)*a);return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`}
 function mix(hex,a){const n=parseInt(hex.slice(1),16),f=c=>Math.round(c+(255-c)*a);return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`}
 const everyName=n=>(EVERY.find(e=>e[0]===n)||[0,'кожні '+n+' дн.'])[1];
 const P={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
@@ -453,7 +461,7 @@ function hrow(h,d,off,pill){const v=hv(h,d),dn=hdone(h,d),t=todayStr(),meta=[];
  if(h.target>1)meta.push(`${v}/${h.target}${h.unit?' '+esc(h.unit):''}`);
  if(off)meta.push('за розкладом вихідний');
  const st=dn?` style="background:${h.color};border-color:${h.color}"`:'',pop=justKey===h.id+d?' pop':'';
- return `<div class="hrow${off?' off':''}${pill?' pill':''}"${pill?` style="background:${dn?h.color:mix(h.color,.66)}"`:''}><button class="hic" style="background:${h.color}" data-act="hdet" data-id="${h.id}">${esc(h.emoji)}</button><button class="grow tl" data-act="hdet" data-id="${h.id}"><div class="hn">${esc(h.name)}</div><div class="sub">${meta.join(' · ')}</div></button>${h.target>1?`<button class="mini" data-act="hinc" data-id="${h.id}" data-d="${d}" data-n="-1" aria-label="мінус">−</button><button class="chk${dn?' on':''}${pop}"${st} data-act="hinc" data-id="${h.id}" data-d="${d}" data-n="1" aria-label="плюс один">${dn?'✓':'+'}</button>`:`<button class="chk${dn?' on':''}${pop}"${st} data-act="htog" data-id="${h.id}" data-d="${d}" aria-label="відмітити">${dn?'✓':'<span class="gh">✓</span>'}</button>`}</div>`}
+ return `<div class="hrow${off?' off':''}${pill?' pill':''}${dn?' dn':''}"${pill?` style="--hc:${h.color};--hcl:${mix(h.color,.66)};--hcd:${mixD(h.color,.72)}"`:''}><button class="hic" style="background:${h.color}" data-act="hdet" data-id="${h.id}">${esc(h.emoji)}</button><button class="grow tl" data-act="hdet" data-id="${h.id}"><div class="hn">${esc(h.name)}</div><div class="sub">${meta.join(' · ')}</div></button>${h.target>1?`<button class="mini" data-act="hinc" data-id="${h.id}" data-d="${d}" data-n="-1" aria-label="мінус">−</button><button class="chk${dn?' on':''}${pop}"${st} data-act="hinc" data-id="${h.id}" data-d="${d}" data-n="1" aria-label="плюс один">${dn?'✓':'+'}</button>`:`<button class="chk${dn?' on':''}${pop}"${st} data-act="htog" data-id="${h.id}" data-d="${d}" aria-label="відмітити">${dn?'✓':'<span class="gh">✓</span>'}</button>`}</div>`}
 const moodRow=d=>`<div class="moods">${MOODS.map((e,i)=>`<button class="${S.mood[d]===i+1?'on':''}" data-act="mood" data-d="${d}" data-v="${i+1}">${e}</button>`).join('')}</div>`;
 function lockMin(){return Math.min(...act().map(h=>Math.min(streak(h),7)))}
 function addBtn(){if(canAdd())return `<button class="btn" data-act="habnew">Додати звичку</button>`;
