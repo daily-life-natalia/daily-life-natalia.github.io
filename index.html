@@ -177,6 +177,9 @@ nav .plus{width:60px;height:60px;border-radius:50%;background:var(--pink);color:
 .hrow.pill .hic{background:rgba(255,255,255,.6)!important}
 .hrow.pill .chk{background:rgba(255,255,255,.72)!important;border-color:transparent!important;color:#151515}
 .hrow.pill .chk.on{background:#151515!important;color:#fff}
+.hrow.pill .chk:not(.on){box-shadow:inset 0 0 0 2px rgba(0,0,0,.14);font-size:20px}
+.chk .gh{opacity:.3;font-size:17px}
+.tip{font-size:13px;margin-top:10px;color:var(--mute)}
 .hrow.pill .mini{background:rgba(255,255,255,.6);color:#151515}
 .wstrip{display:flex;justify-content:space-between;gap:2px;background:var(--card);border-radius:24px;padding:8px 6px;margin-bottom:12px;box-shadow:var(--sh)}
 .wsd{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--mute);padding:7px 0 8px;border-radius:17px}
@@ -450,7 +453,7 @@ function hrow(h,d,off,pill){const v=hv(h,d),dn=hdone(h,d),t=todayStr(),meta=[];
  if(h.target>1)meta.push(`${v}/${h.target}${h.unit?' '+esc(h.unit):''}`);
  if(off)meta.push('за розкладом вихідний');
  const st=dn?` style="background:${h.color};border-color:${h.color}"`:'',pop=justKey===h.id+d?' pop':'';
- return `<div class="hrow${off?' off':''}${pill?' pill':''}"${pill?` style="background:${dn?h.color:mix(h.color,.66)}"`:''}><button class="hic" style="background:${h.color}" data-act="hdet" data-id="${h.id}">${esc(h.emoji)}</button><button class="grow tl" data-act="hdet" data-id="${h.id}"><div class="hn">${esc(h.name)}</div><div class="sub">${meta.join(' · ')}</div></button>${h.target>1?`<button class="mini" data-act="hinc" data-id="${h.id}" data-d="${d}" data-n="-1" aria-label="мінус">−</button><button class="chk${dn?' on':''}${pop}"${st} data-act="hinc" data-id="${h.id}" data-d="${d}" data-n="1">${dn?'✓':v}</button>`:`<button class="chk${dn?' on':''}${pop}"${st} data-act="htog" data-id="${h.id}" data-d="${d}" aria-label="відмітити">${dn?'✓':''}</button>`}</div>`}
+ return `<div class="hrow${off?' off':''}${pill?' pill':''}"${pill?` style="background:${dn?h.color:mix(h.color,.66)}"`:''}><button class="hic" style="background:${h.color}" data-act="hdet" data-id="${h.id}">${esc(h.emoji)}</button><button class="grow tl" data-act="hdet" data-id="${h.id}"><div class="hn">${esc(h.name)}</div><div class="sub">${meta.join(' · ')}</div></button>${h.target>1?`<button class="mini" data-act="hinc" data-id="${h.id}" data-d="${d}" data-n="-1" aria-label="мінус">−</button><button class="chk${dn?' on':''}${pop}"${st} data-act="hinc" data-id="${h.id}" data-d="${d}" data-n="1" aria-label="плюс один">${dn?'✓':'+'}</button>`:`<button class="chk${dn?' on':''}${pop}"${st} data-act="htog" data-id="${h.id}" data-d="${d}" aria-label="відмітити">${dn?'✓':'<span class="gh">✓</span>'}</button>`}</div>`}
 const moodRow=d=>`<div class="moods">${MOODS.map((e,i)=>`<button class="${S.mood[d]===i+1?'on':''}" data-act="mood" data-d="${d}" data-v="${i+1}">${e}</button>`).join('')}</div>`;
 function lockMin(){return Math.min(...act().map(h=>Math.min(streak(h),7)))}
 function addBtn(){if(canAdd())return `<button class="btn" data-act="habnew">Додати звичку</button>`;
@@ -462,7 +465,7 @@ function vHome(){const t=todayStr(),hs=act(),m=metrics(),hr=new Date().getHours(
  const gr=hr<5?'Доброї ночі':hr<12?'Доброго ранку':hr<18?'Доброго дня':'Доброго вечора';
  let o=`<div class="top"><div><div class="sub">${esc(cap(longDate(t,{weekday:'long',day:'numeric',month:'long'})))}${S.sec.week&&S.themes[dIdx(t)]?' · '+esc(S.themes[dIdx(t)]):''}</div><h1>${gr}</h1></div><button class="ic" data-act="settings" aria-label="Налаштування" style="background:var(--card)">${ico('gear')}</button></div>`+(hs.length?weekStrip():'');
  if(!hs.length)o+=`<div class="card cen"><div class="bige">🌱</div><h3 class="mt">Почни з кількох звичок</h3><div class="sub">Достатньо трьох. Інші розділи можуть лишатися порожніми, без нагадувань і штрафів.</div><button class="btn mt" data-act="habnew">Додати звичку</button></div>`;
- else o+=ringCard(t)+compareBanner(t)+`<div class="card"><div class="row sp"><h2>Звички</h2><span class="sub">${dayHabits(t).filter(h=>hdone(h,t)).length}/${dayHabits(t).length}</span></div><div class="list">${listRows(t)}</div></div>`+`<div class="card c6"><h2>Як ти сьогодні?</h2>${moodRow(t)}</div>`+summaryCard();
+ else o+=ringCard(t)+compareBanner(t)+`<div class="card"><div class="row sp"><h2>Звички</h2><span class="sub">${dayHabits(t).filter(h=>hdone(h,t)).length}/${dayHabits(t).length}</span></div><div class="list">${listRows(t)}</div>${m.total?'':'<div class="tip">👆 Натисни кружечок справа або сегмент кільця, щоб відмітити звичку. На назву — щоб відкрити її статистику і налаштування.</div>'}</div>`+`<div class="card c6"><h2>Як ти сьогодні?</h2>${moodRow(t)}</div>`+summaryCard();
  return o+recapCard()+sectionsHome()+(hs.length?nextAchCard(m)+insightCard(m):'')}
 function listRows(d){const hs=S.habits.filter(h=>alive(h,d));return hs.filter(h=>sched(h,d)).map(h=>hrow(h,d,false,true)).join('')+hs.filter(h=>!sched(h,d)).map(h=>hrow(h,d,true,true)).join('')}
 function donutBg(d){const hh=d>todayStr()?[]:dayHabits(d);if(!hh.length)return 'var(--soft)';const st=360/hh.length,g=hh.length>1?4:0;
