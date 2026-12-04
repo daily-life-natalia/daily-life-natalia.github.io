@@ -296,7 +296,7 @@ function ask(msg,yes,label){askFn=yes;openSheet(()=>`<h3>${esc(msg)}</h3><div cl
 /* ---------- habit core ---------- */
 const H=id=>S.habits.find(x=>x.id===id);
 const act=()=>S.habits.filter(h=>!h.archived);
-const maxH=()=>S.gradual?5:8;
+const maxH=()=>8;
 const sched=(h,d)=>h.days.includes(dIdx(d));
 const hv=(h,d)=>h.log[d]||0;
 const hdone=(h,d)=>hv(h,d)>=h.target;
@@ -625,7 +625,7 @@ function settingsSheet(){const sw=(on,a,k)=>`<button class="tog${on?' on':''}" d
  <div class="srow" style="border-top:0"><span>🌱 Звички</span><span class="sub">завжди</span></div>
  ${[['house','🏡 Дім'],['food','🥕 Їжа'],['week','🎯 Тиждень'],['cal','📅 Календар']].map(([k,n])=>`<div class="srow"><span>${n}</span>${sw(S.sec[k],'secTog',k)}</div>`).join('')}
  <div class="sub" style="margin-bottom:16px">Вимкнений розділ просто ховається, дані в ньому лишаються.</div>
- <h2>Звички</h2><div class="srow" style="border-top:0"><span>Поступовий старт<div class="sub">нова звичка тільки після 7 днів серії всіх поточних, максимум 5</div></span>${sw(S.gradual,'gradTog')}</div>
+ <h2>Звички</h2><div class="srow" style="border-top:0"><span>Поступовий старт<div class="sub">нова звичка тільки після 7 днів серії всіх поточних</div></span>${sw(S.gradual,'gradTog')}</div>
  <h2 class="mt">Тема</h2><div class="seg">${[['auto','Як у телефоні'],['light','Світла'],['dark','Темна']].map(x=>`<button class="${S.theme===x[0]?'on':''}" data-act="theme" data-t="${x[0]}">${x[1]}</button>`).join('')}</div>
  <h2>Дані</h2><div class="sub" style="margin-bottom:10px">Усе зберігається тільки на цьому пристрої. Зроби копію перед зміною телефона або очищенням даних браузера.</div>
  <button class="btn full" data-act="export">Зберегти копію</button><label class="btn soft full mt">Відновити з копії<input type="file" accept="application/json" data-chg="import" hidden></label>
